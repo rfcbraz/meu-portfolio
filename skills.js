@@ -16,7 +16,7 @@
     ['POST', '/reservas', 201],
     ['GET', '/admin', 401],
     ['POST', '/pagamentos', 201],
-    ['GET', '/queijos/serra', 200],
+    ['GET', '/disponibilidade?mes=8', 200],
     ['PUT', '/clientes/42', 200],
     ['DELETE', '/sessao', 204]
   ];

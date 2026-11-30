@@ -1,6 +1,6 @@
 /*
- * Movimento do site: scroll suave, títulos, cores das secções, buracos da abertura
- * e o percurso do queijo. Se este ficheiro falhar, o site continua legível e funcional.
+ * Movimento do site: scroll suave, títulos, cores das secções e a lente da abertura
+ * que revela o código. Se este ficheiro falhar, o site continua legível e funcional.
  */
 (function () {
   'use strict';
@@ -23,19 +23,18 @@
   var CODE = [
     'const filipe = new Developer({',
     '  stack: ["React", "Node.js", "TypeScript", "Flutter"],',
-    '  combustivel: "queijo",',
+    '  entrega: ["web", "api", "ios", "android"],',
     '});',
     '',
     'async function criarProduto(ideia) {',
     '  const plano = await filipe.perceber(ideia);',
     '  const app = await filipe.construir(plano);',
     '',
-    '  while (!app.funciona()) {',
-    '    filipe.corrigir(app);',
-    '    queijo.comer();',
+    '  while (!app.testes.passam()) {',
+    '    await filipe.corrigir(app);',
     '  }',
     '',
-    '  return app.publicar();',
+    '  return app.publicar({ dominio: cliente.site });',
     '}',
     '',
     'export const contacto = () => "Vamos falar?";',
@@ -102,8 +101,10 @@
     });
     // Cartões e textos entram de fora do ecrã, cada um pelo lado mais próximo, e saem ao voltar para cima.
     var slideGroups = [
-      '#skills .section-label', '.skill-card',
+      '#services .section-label', '.service-card',
       '#projects .section-label', '.project-card',
+      '#process .section-label', '.process-step',
+      '#skills .section-label', '.skill-card',
       '#about .section-label', '.about-text p', '.stat-card'
     ];
     var NAV_CLEARANCE = 90;
@@ -112,6 +113,8 @@
 
     // O elemento tem de estar no sítio quando esta referência chega ao topo da página.
     function limitFor(selector, el, index) {
+      if (selector === '.service-card') return document.querySelector('#services h2');
+      if (selector === '.process-step') return document.querySelector('#process h2');
       if (selector === '.skill-card') return document.querySelector('#skills h2');
       if (selector === '.project-card') return document.querySelector(index === 0 ? '#projects h2' : '.project-card.featured');
       if (selector === '.about-text p' || selector === '.stat-card') return document.querySelector('#about h2');
@@ -142,7 +145,7 @@
         return;
       }
       var rest = (1 - t) * (1 - t);
-      item.el.style.transform = 'translate3d(' + (item.side * item.distance * rest).toFixed(1) + 'px,0,0) rotate(' + (item.side * 7 * rest).toFixed(2) + 'deg)';
+      item.el.style.transform = 'translate3d(' + (item.side * item.distance * rest).toFixed(1) + 'px,0,0) rotate(' + (item.side * 3 * rest).toFixed(2) + 'deg)';
     }
 
     slideGroups.forEach(function (selector) {
@@ -150,7 +153,10 @@
         var item = { el: el, fallbackSide: alternate++ % 2 === 0 ? -1 : 1 };
         var limit = limitFor(selector, el, index);
         // Os cartões da mesma fila chegam um a seguir ao outro.
-        var stagger = selector === '.skill-card' ? (3 - index) * 24 : (selector === '.stat-card' ? (3 - index) * 16 : 0);
+        var stagger = 0;
+        if (selector === '.skill-card' || selector === '.process-step') stagger = (3 - index) * 24;
+        else if (selector === '.service-card') stagger = (3 - index % 4) * 24;
+        else if (selector === '.stat-card') stagger = (3 - index) * 16;
         measureSlide(item);
         item.trigger = ScrollTrigger.create({
           trigger: el,
@@ -256,7 +262,7 @@
     });
   }
 
-  /* ---------- Abertura: buracos de queijo revelam o código ---------- */
+  /* ---------- Abertura: uma lente segue o rato e revela o código ---------- */
 
   var codeLayer = document.createElement('pre');
   codeLayer.className = 'hero-code';
@@ -295,7 +301,8 @@
   }
   syncClone();
 
-  var HOLE_RADII = [15, 10, 7, 5, 3.4, 2.2];
+  // Uma só lente; a máscara do CSS aceita até seis, as restantes ficam fechadas.
+  var HOLE_RADII = [13];
   var holes = HOLE_RADII.map(function () { return { x: 0, y: 0 }; });
   var pointer = { x: 0, y: 0, last: -1e4 };
   var holeState = { open: reduce ? 1 : 0 };
@@ -330,105 +337,19 @@
     pointer.last = gsap.ticker.time;
   }, { passive: true });
 
-  /* ---------- Percurso do queijo ---------- */
+  /* ---------- Ciclo de animação ---------- */
 
-  var spots = {
-    hero: document.querySelector('.cheese-spot-hero'),
-    skills: document.querySelector('.cheese-spot-skills'),
-    about: document.querySelector('.cheese-spot-about')
-  };
-  var measured = {};
-  var stage = document.createElement('canvas');
-  stage.className = 'cheese-stage';
-  stage.setAttribute('aria-hidden', 'true');
-  body.appendChild(stage);
-
-  var cheese = window.Cheese ? window.Cheese.create(stage, { adaptive: !reduce, maxDpr: finePointer ? 1.5 : 1.25 }) : null;
-  if (!cheese) {
-    // Sem WebGL, mostra a imagem pré-desenhada do queijo no mesmo percurso.
-    var image = new Image();
-    image.src = '/cheese.webp';
-    image.alt = '';
-    image.className = 'cheese-stage';
-    image.setAttribute('aria-hidden', 'true');
-    stage.replaceWith(image);
-    stage = image;
-  }
-
-  var baseSize = 0;
   function measure() {
-    var y = window.scrollY;
     measureThemes();
-    Object.keys(spots).forEach(function (key) {
-      var r = spots[key].getBoundingClientRect();
-      measured[key] = { x: r.left + r.width / 2, y: r.top + y + r.height / 2, size: r.width };
-    });
-    baseSize = measured.hero.size;
-    stage.style.width = baseSize + 'px';
-    stage.style.height = baseSize + 'px';
-    if (cheese) cheese.resize(baseSize);
-    dirty = true;
   }
-
-  var mouse = { x: 0, y: 0, sx: 0, sy: 0 };
-  if (finePointer && !reduce) {
-    window.addEventListener('pointermove', function (e) {
-      mouse.x = e.clientX / window.innerWidth - 0.5;
-      mouse.y = e.clientY / window.innerHeight - 0.5;
-    }, { passive: true });
-  }
-
-  var dirty = true;
-  var lastBite = -1;
-  var visible = true;
-
-  function lerp(a, b, t) { return a + (b - a) * t; }
-  function clamp01(v) { return Math.min(1, Math.max(0, v)); }
 
   function frame(time) {
     var y = window.scrollY;
-    var vh = window.innerHeight;
-    var a = measured.hero, b = measured.skills, c = measured.about;
-
-    updateTheme(y, vh);
-
+    updateTheme(y, window.innerHeight);
     if (y < hero.offsetHeight) {
       placeHoles(time);
       hero.style.setProperty('--hero-shift', (y * -0.16).toFixed(1) + 'px');
     }
-
-    var pos;
-    if (y > b.y + b.size) {
-      pos = { x: c.x, y: c.y - y, size: c.size };
-    } else {
-      var travel = clamp01(y / Math.max(1, b.y - vh * 0.5));
-      var e = travel * travel * (3 - 2 * travel);
-      pos = { x: lerp(a.x, b.x, e), y: lerp(a.y - y, b.y - y, e), size: lerp(a.size, b.size, e) };
-    }
-
-    var onScreen = pos.y > -pos.size && pos.y < vh + pos.size;
-    if (onScreen !== visible) {
-      visible = onScreen;
-      stage.style.visibility = onScreen ? 'visible' : 'hidden';
-    }
-    if (!onScreen) return;
-
-    var scale = pos.size / baseSize;
-    stage.style.transform = 'translate3d(' + (pos.x - baseSize / 2).toFixed(1) + 'px,' + (pos.y - baseSize / 2).toFixed(1) + 'px,0) scale(' + scale.toFixed(4) + ')';
-
-    if (!cheese) return;
-    var bite = clamp01(y / Math.max(1, c.y - vh * 0.5));
-    mouse.sx += (mouse.x - mouse.sx) * 0.06;
-    mouse.sy += (mouse.y - mouse.sy) * 0.06;
-    if (reduce && !dirty && bite === lastBite) return;
-    lastBite = bite;
-    dirty = false;
-    cheese.draw({
-      // A rotação é limitada para os buracos ficarem à vista, sem mostrar só a casca.
-      rotX: 0.56 + mouse.sy * 0.4 + (reduce ? 0 : Math.sin(time * 0.5) * 0.05),
-      rotY: -0.3 + mouse.sx * 0.6 + Math.sin(y * 0.0022 + (reduce ? 0 : time * 0.32)) * 0.42,
-      bite: bite
-    });
   }
 
   measure();

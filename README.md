@@ -6,16 +6,18 @@ Site estático de Filipe Braz, publicado em [www.rfcb.pt](https://www.rfcb.pt) a
 
 - `index.html`: conteúdo da página
 - `styles.css`: estilos
-- `script.js`: idioma, menu mobile, janela de contacto e envio do formulário
-- `motion.js`: scroll suave, animações, cores das secções e percurso do queijo
-- `skills.js`: demonstrações animadas dos cartões de competências
-- `cheese.js`: queijo 3D desenhado num shader WebGL, sem modelos nem texturas
-- `cheese.webp`: imagem do queijo, usada quando o WebGL não está disponível e na imagem de partilha
+- `script.js`: idioma, menu mobile, janela de contacto, assunto pré-preenchido pelos serviços e envio do formulário
+- `motion.js`: scroll suave, animações, cores das secções e lente da abertura que revela o código
+- `skills.js`: demonstrações animadas dos cartões de tecnologia
 - `vendor/`: GSAP, ScrollTrigger e Lenis, alojados no próprio site
 - `translations.js`: textos em PT, EN, DE e ES
 - `fonts/`: fontes Bricolage Grotesque, Instrument Serif, DM Sans e JetBrains Mono (licença OFL), alojadas no próprio site
 - `vercel.json`: cabeçalhos de segurança, incluindo o CSP
-- `banner.html`: fonte da imagem `og-image.png`; não é publicado (ver `.vercelignore`)
+- `banner.html`: fonte da imagem `og-image.png` (1200×630, captura do elemento `#capture-area`); não é publicado (ver `.vercelignore`)
+
+## Serviços e preços
+
+Os serviços estão em `index.html` (secção `#services`) e os textos e preços "a partir de" em `translations.js`, nas chaves `svc…Price` das quatro línguas. Os mesmos preços estão nos dados estruturados (JSON-LD) no `<head>`; ao mudar um preço, muda-o nos dois sítios.
 
 ## Correr localmente
 

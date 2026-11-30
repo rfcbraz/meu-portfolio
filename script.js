@@ -226,6 +226,13 @@
   document.querySelectorAll('.email-trigger, #contact-btn').forEach(function (el) {
     el.addEventListener('click', function (e) {
       e.preventDefault();
+      // Os botões dos serviços preenchem o assunto, sem apagar o que a pessoa escreveu.
+      var service = el.getAttribute('data-service');
+      var subject = form.elements.subject;
+      if (service && (!subject.value.trim() || subject.value === subject.dataset.auto)) {
+        subject.value = t('modalTitle') + ': ' + t(service);
+        subject.dataset.auto = subject.value;
+      }
       openModal();
     });
   });
