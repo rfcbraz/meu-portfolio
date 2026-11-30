@@ -44,7 +44,12 @@ html.stack section[data-section-theme] {
   position: relative;
   background-color: var(--bg); color: var(--fg);
 }
-html.stack main section:not(.hero) { min-height: 100svh; }
+/* Cada página ocupa o ecrã; se o conteúdo for mais curto, fica centrado na vertical. */
+html.stack main section:not(.hero) {
+  min-height: 100svh;
+  display: flex; flex-direction: column; justify-content: center;
+}
+html.stack main section:not(.hero) > .section-inner { width: 100%; }
 html.stack main section:not(.hero) {
   border-radius: 28px 28px 0 0;
   box-shadow: 0 -24px 60px -20px rgba(0,0,0,0.55);
@@ -608,6 +613,9 @@ footer {
 }
 @media (max-width: 1180px) {
   .hero-visual { display: none; }
+}
+/* O indicador só aparece quando há margem ao lado do conteúdo, para nunca o tapar. */
+@media (max-width: 1499px) {
   .scene-nav { display: none; }
 }
 @media (max-width: 560px) {
