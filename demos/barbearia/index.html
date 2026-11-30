@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Corte Fino · Marcações · Demonstração rfcb solutions</title>
+  <meta name="description" content="Demonstração de marcações online para uma barbearia: serviço, dia, hora e confirmação. Marca fictícia criada pela rfcb solutions.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='6' fill='%23161616'/><path d='M7 6l10 12M17 6L7 18' stroke='%23c9a46a' stroke-width='2.4' stroke-linecap='round'/></svg>">
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="demo-ribbon">Demonstração · marca fictícia · nenhuma marcação é enviada · <a href="/">feito pela rfcb solutions</a></div>
+
+  <div class="layout">
+    <aside class="side">
+      <a class="brand" href="#">CORTE <span>FINO</span></a>
+      <p class="tag">Barbearia · Braga</p>
+      <h1>Marca o teu corte em menos de um minuto.</h1>
+      <ol class="steps" aria-label="Passos">
+        <li data-step="1" class="is-current">Serviço</li>
+        <li data-step="2">Dia</li>
+        <li data-step="3">Hora</li>
+        <li data-step="4">Os teus dados</li>
+      </ol>
+      <div class="summary" id="summary" aria-live="polite"></div>
+    </aside>
+
+    <main class="panel">
+      <!-- 1. Serviço -->
+      <section class="step" id="step-1" aria-labelledby="t1">
+        <h2 id="t1">Escolhe o serviço</h2>
+        <div class="services" id="services"></div>
+      </section>
+
+      <!-- 2. Dia -->
+      <section class="step" id="step-2" aria-labelledby="t2" hidden>
+        <h2 id="t2">Escolhe o dia</h2>
+        <p class="hint">Domingos e segundas estamos fechados.</p>
+        <div class="days" id="days"></div>
+        <button type="button" class="back" data-back="1">← Voltar</button>
+      </section>
+
+      <!-- 3. Hora -->
+      <section class="step" id="step-3" aria-labelledby="t3" hidden>
+        <h2 id="t3">Escolhe a hora</h2>
+        <p class="hint" id="day-label"></p>
+        <div class="slots" id="slots"></div>
+        <button type="button" class="back" data-back="2">← Voltar</button>
+      </section>
+
+      <!-- 4. Dados -->
+      <section class="step" id="step-4" aria-labelledby="t4" hidden>
+        <h2 id="t4">Os teus dados</h2>
+        <form id="form" novalidate>
+          <label>Nome<input name="nome" autocomplete="name" required maxlength="80"></label>
+          <label>Telemóvel<input name="tel" type="tel" autocomplete="tel" required inputmode="tel" placeholder="9xx xxx xxx"></label>
+          <label class="check"><input type="checkbox" name="lembrete" checked> Enviar lembrete na véspera</label>
+          <p class="error" id="error" role="alert"></p>
+          <button type="submit" class="primary">Confirmar marcação</button>
+        </form>
+        <button type="button" class="back" data-back="3">← Voltar</button>
+      </section>
+
+      <!-- 5. Confirmado -->
+      <section class="step done" id="step-5" aria-labelledby="t5" hidden>
+        <div class="tick" aria-hidden="true">✓</div>
+        <h2 id="t5">Marcação confirmada</h2>
+        <p id="done-text"></p>
+        <div class="done-actions">
+          <a class="primary" id="ics" download="corte-fino.ics" href="#">Adicionar ao calendário</a>
+          <button type="button" class="back" id="restart">Fazer outra marcação</button>
+        </div>
+        <p class="hint">Isto é uma demonstração: a marcação não foi enviada a ninguém.</p>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

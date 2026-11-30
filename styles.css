@@ -552,6 +552,27 @@ h2 {
   box-shadow: 0 24px 50px -18px rgba(0,0,0,0.7);
 }
 
+/* Demonstrações */
+.demos { margin-top: clamp(3rem, 6vw, 5rem); }
+.demos-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 2rem; margin-bottom: 1.5rem; }
+.demos-title { font-family: var(--display); font-weight: 800; font-stretch: 75%; font-size: clamp(2rem, 3.5vw, 3rem); line-height: 1; letter-spacing: -0.02em; text-transform: uppercase; }
+.demos-text { max-width: 34rem; color: var(--muted); line-height: 1.5; }
+.demos-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.demo-card {
+  display: flex; flex-direction: column; gap: 0.35rem;
+  padding: 0.75rem 0.75rem 1.3rem; border-radius: 22px;
+  background: var(--card); color: var(--card-fg); text-decoration: none;
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition: translate 0.25s cubic-bezier(.2,.8,.2,1), box-shadow 0.25s;
+}
+.demo-card:hover { translate: 0 -4px; box-shadow: inset 0 0 0 2px var(--fg); }
+.demo-card img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 14px; margin-bottom: 0.7rem; }
+.demo-tag { margin: 0 0.5rem; font: 500 0.75rem var(--mono); color: var(--accent); }
+.demo-name { margin: 0 0.5rem; font-family: var(--display); font-weight: 800; font-stretch: 75%; font-size: 1.7rem; line-height: 1; text-transform: uppercase; }
+.demo-desc { margin: 0 0.5rem; font-size: 0.95rem; line-height: 1.45; opacity: 0.8; }
+.demo-go { margin: 0.6rem 0.5rem 0; font-weight: 700; font-size: 0.92rem; }
+.demo-go::after { content: ' ↗'; }
+
 /* SOBRE */
 .about-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
 .about-text p { font-size: clamp(1.1rem, 1.7vw, 1.45rem); line-height: 1.4; margin-bottom: 1.1rem; font-weight: 500; }
@@ -637,6 +658,7 @@ footer {
   .process-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1rem; }
   .project-card { min-height: 22rem; }
   .project-card.featured { flex-direction: column; }
+  .demos-grid { grid-template-columns: minmax(0, 1fr); }
   .project-media { width: 100%; margin-top: 0; }
 }
 @media (max-width: 1180px) {
@@ -663,7 +685,7 @@ footer {
   body, .nav-links, .lang-switcher, .nav-cta { transition: none; }
   .ticker-inner, html.motion .ticker-inner, .dot, .caret { animation: none; }
   html.motion .tl { opacity: 1; animation: none; }
-  .skill-card, .project-card, .project-arrow, .service-card { transition: none; }
+  .skill-card, .project-card, .project-arrow, .service-card, .demo-card { transition: none; }
   .demo *, .demo *::before { animation: none !important; transition: none !important; }
-  .skill-card:hover, .project-card:hover, .service-card:hover { translate: none; rotate: none; }
+  .skill-card:hover, .project-card:hover, .service-card:hover, .demo-card:hover { translate: none; rotate: none; }
 }

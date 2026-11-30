@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ribeira Café · Demonstração rfcb solutions</title>
+  <meta name="description" content="Demonstração de um site de uma página para um café: ementa, horário e contactos. Marca fictícia criada pela rfcb solutions.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='12' r='11' fill='%23a4532e'/></svg>">
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="demo-ribbon">Demonstração · marca fictícia · <a href="/">feito pela rfcb solutions</a></div>
+
+  <header class="top">
+    <a class="brand" href="#inicio">Ribeira <em>Café</em></a>
+    <nav aria-label="Secções">
+      <a href="#ementa">Ementa</a>
+      <a href="#horario">Horário</a>
+      <a href="#visitar">Visitar</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-text">
+        <p class="kicker">Café de bairro desde 1987</p>
+        <h1>O café da esquina, <em>como deve ser.</em></h1>
+        <p class="lead">Pão do dia, pastéis acabados de sair do forno e café torrado aqui ao lado. Senta-te à janela e vê o rio passar.</p>
+        <div class="actions">
+          <a class="btn" href="#ementa">Ver ementa</a>
+          <span class="status" id="status" aria-live="polite">A verificar o horário…</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="steam"><i></i><i></i><i></i></div>
+        <div class="cup"><div class="coffee"></div><div class="handle"></div></div>
+        <div class="saucer"></div>
+        <div class="pastry"></div>
+      </div>
+    </section>
+
+    <section class="today">
+      <div class="today-card">
+        <span class="label">Hoje na casa</span>
+        <p id="special">Bolo de laranja da avó Rosa</p>
+      </div>
+      <div class="today-card">
+        <span class="label">Menu do dia</span>
+        <p>Sopa, prato e café · <strong>9,50 €</strong></p>
+      </div>
+      <div class="today-card">
+        <span class="label">Esplanada</span>
+        <p>12 lugares ao sol, com vista para o rio</p>
+      </div>
+    </section>
+
+    <section class="menu" id="ementa">
+      <h2>Ementa</h2>
+      <div class="tabs" role="tablist" aria-label="Categorias da ementa">
+        <button role="tab" aria-selected="true" aria-controls="painel" data-cat="manha">Pequeno-almoço</button>
+        <button role="tab" aria-selected="false" aria-controls="painel" data-cat="almoco">Almoço</button>
+        <button role="tab" aria-selected="false" aria-controls="painel" data-cat="doces">Doces</button>
+        <button role="tab" aria-selected="false" aria-controls="painel" data-cat="bebidas">Bebidas</button>
+      </div>
+      <ul class="items" id="painel" role="tabpanel"></ul>
+    </section>
+
+    <section class="hours" id="horario">
+      <h2>Horário</h2>
+      <table>
+        <tbody id="hours"></tbody>
+      </table>
+    </section>
+
+    <section class="visit" id="visitar">
+      <h2>Visitar</h2>
+      <div class="visit-grid">
+        <div>
+          <p class="address">Rua da Ribeira, 12<br>4000-000 Porto</p>
+          <p class="note">Morada fictícia, criada para esta demonstração.</p>
+        </div>
+        <div class="visit-actions">
+          <a class="btn" href="https://www.google.com/maps/search/Ribeira+Porto" target="_blank" rel="noopener noreferrer">Como chegar</a>
+          <a class="btn ghost" href="tel:+351220000000">Ligar</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>© Ribeira Café (marca fictícia)</span>
+    <a href="/">Demonstração criada pela rfcb solutions</a>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

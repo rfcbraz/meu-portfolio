@@ -12,6 +12,8 @@ Site estático da rfcb solutions, publicado em [www.rfcb.pt](https://www.rfcb.pt
 - `vendor/`: GSAP, ScrollTrigger e Lenis, alojados no próprio site
 - `translations.js`: textos em PT, EN, DE e ES
 - `fonts/`: fontes Bricolage Grotesque, Instrument Serif, DM Sans e JetBrains Mono (licença OFL), alojadas no próprio site
+- `demos/`: demonstrações com marcas fictícias (`cafe`, `barbearia`, `loja`), cada uma com `index.html`, `style.css` e `app.js`; não são indexadas (`noindex`)
+- `img/`: capturas do projeto em destaque e das demonstrações, em WebP
 - `vercel.json`: cabeçalhos de segurança, incluindo o CSP
 - `banner.html`: fonte da imagem `og-image.png` (1200×630, captura do elemento `#capture-area`); não é publicado (ver `.vercelignore`)
 

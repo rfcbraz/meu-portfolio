@@ -104,7 +104,7 @@
     // Cartões e textos entram de fora do ecrã, cada um pelo lado mais próximo, e saem ao voltar para cima.
     var slideGroups = [
       '#services .section-label', '.service-card',
-      '#projects .section-label', '.project-card',
+      '#projects .section-label', '.project-card', '.demo-card',
       '#process .section-label', '.process-step',
       '#skills .section-label', '.skill-card',
       '#about .section-label', '.about-text p', '.stat-card'

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Horta Viva · Loja online · Demonstração rfcb solutions</title>
+  <meta name="description" content="Demonstração de uma loja online de produtos da horta: catálogo, filtros e carrinho. Marca fictícia criada pela rfcb solutions.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='12' r='11' fill='%233f6b3a'/></svg>">
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="demo-ribbon">Demonstração · marca fictícia · sem pagamentos reais · <a href="/">feito pela rfcb solutions</a></div>
+
+  <header class="top">
+    <a class="brand" href="#">horta<span>viva</span></a>
+    <p class="promise">Da horta à tua porta em 24 h · Minho</p>
+    <button type="button" class="cart-btn" id="open-cart" aria-controls="cart" aria-expanded="false">
+      Carrinho <span class="badge" id="count">0</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h1>Produtos frescos de pequenos produtores.</h1>
+      <p>Colhidos de manhã, entregues no dia seguinte. Entrega grátis a partir de 35 €.</p>
+    </section>
+
+    <div class="filters" role="group" aria-label="Filtrar produtos">
+      <button type="button" class="chip" aria-pressed="true" data-filter="todos">Tudo</button>
+      <button type="button" class="chip" aria-pressed="false" data-filter="legumes">Legumes</button>
+      <button type="button" class="chip" aria-pressed="false" data-filter="fruta">Fruta</button>
+      <button type="button" class="chip" aria-pressed="false" data-filter="mercearia">Mercearia</button>
+      <button type="button" class="chip" aria-pressed="false" data-filter="cabazes">Cabazes</button>
+    </div>
+
+    <ul class="grid" id="grid" aria-live="polite"></ul>
+  </main>
+
+  <div class="overlay" id="overlay" hidden></div>
+  <aside class="cart" id="cart" aria-label="Carrinho" aria-hidden="true">
+    <div class="cart-head">
+      <h2>O teu carrinho</h2>
+      <button type="button" class="close" id="close-cart" aria-label="Fechar carrinho">×</button>
+    </div>
+    <div class="free" id="free">
+      <p id="free-text"></p>
+      <div class="bar"><span id="free-bar"></span></div>
+    </div>
+    <ul class="lines" id="lines"></ul>
+    <div class="cart-foot">
+      <div class="total"><span>Total</span><strong id="total">0,00 €</strong></div>
+      <button type="button" class="checkout" id="checkout">Finalizar compra</button>
+      <p class="hint" id="checkout-msg" role="status"></p>
+    </div>
+  </aside>
+
+  <footer class="foot">
+    <span>© Horta Viva (marca fictícia)</span>
+    <a href="/">Demonstração criada pela rfcb solutions</a>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
