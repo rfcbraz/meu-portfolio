@@ -7,7 +7,7 @@ Site estático de Filipe Braz, publicado em [www.rfcb.pt](https://www.rfcb.pt) a
 - `index.html`: conteúdo da página
 - `styles.css`: estilos
 - `script.js`: idioma, menu mobile, janela de contacto, assunto pré-preenchido pelos serviços e envio do formulário
-- `motion.js`: scroll suave, animações, cores das secções e lente da abertura que revela o código
+- `motion.js`: scroll suave, animações, cores das secções, lente da abertura que revela o código, transição página a página entre secções e indicador de secção (desligados com "reduzir movimento")
 - `skills.js`: demonstrações animadas dos cartões de tecnologia
 - `vendor/`: GSAP, ScrollTrigger e Lenis, alojados no próprio site
 - `translations.js`: textos em PT, EN, DE e ES

@@ -17,25 +17,72 @@
 }
 
 /* Temas: a página inteira muda de cor; sem JS, cada secção usa o seu. */
-[data-theme="ink"], html:not(.motion) [data-section-theme="ink"] {
+[data-theme="ink"], html:not(.motion) [data-section-theme="ink"], html.stack section[data-section-theme="ink"] {
   --bg: var(--ink); --fg: var(--cream); --muted: #bdb6a6; --accent: var(--sage);
   --btn-bg: var(--cream); --btn-fg: var(--ink); --line: rgba(242,237,225,0.2); --card: #1c1b17; --card-fg: var(--cream);
 }
-[data-theme="cream"], html:not(.motion) [data-section-theme="cream"] {
+[data-theme="cream"], html:not(.motion) [data-section-theme="cream"], html.stack section[data-section-theme="cream"] {
   --bg: var(--cream); --fg: var(--ink); --muted: #4d4737; --accent: var(--bordeaux); --focus: var(--bordeaux);
   --btn-bg: var(--ink); --btn-fg: var(--cream); --line: rgba(15,14,11,0.24); --card: #ffffff; --card-fg: var(--ink);
 }
-[data-theme="olive"], html:not(.motion) [data-section-theme="olive"] {
+[data-theme="olive"], html:not(.motion) [data-section-theme="olive"], html.stack section[data-section-theme="olive"] {
   --bg: var(--olive); --fg: var(--cream); --muted: #e3e0c8; --accent: var(--cream); --focus: var(--cream);
   --btn-bg: var(--cream); --btn-fg: var(--ink); --line: rgba(255,246,220,0.35); --card: var(--ink); --card-fg: var(--cream);
 }
-[data-theme="bordeaux"], html:not(.motion) [data-section-theme="bordeaux"] {
+[data-theme="bordeaux"], html:not(.motion) [data-section-theme="bordeaux"], html.stack section[data-section-theme="bordeaux"] {
   --bg: var(--bordeaux); --fg: var(--cream); --muted: #e8c9cc; --accent: #e8c9cc; --focus: var(--cream);
   --btn-bg: var(--cream); --btn-fg: var(--bordeaux); --line: rgba(242,237,225,0.3); --card: var(--ink); --card-fg: var(--cream);
 }
 
 [data-theme], html:not(.motion) [data-section-theme] { background-color: var(--bg); color: var(--fg); }
 html.motion [data-section-theme] { background: transparent; }
+
+/* Página a página: cada secção tem o seu fundo e a seguinte sobe por cima da anterior. */
+/* Atrás das páginas que recuam vê-se um fundo escuro neutro, como profundidade. */
+html.stack body[data-theme] { background-color: #090806; }
+html.stack section[data-section-theme] {
+  position: relative;
+  background-color: var(--bg); color: var(--fg);
+}
+html.stack main section:not(.hero) { min-height: 100svh; }
+html.stack main section:not(.hero) {
+  border-radius: 28px 28px 0 0;
+  box-shadow: 0 -24px 60px -20px rgba(0,0,0,0.55);
+}
+html.stack main section { will-change: transform; }
+.page-shade {
+  position: absolute; inset: 0; z-index: 20;
+  background: var(--ink); opacity: 0;
+  pointer-events: none; border-radius: inherit;
+}
+
+/* Indicador de secção */
+.scene-nav {
+  position: fixed; right: 0.9rem; top: 50%; z-index: 90;
+  translate: 0.6rem -50%;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 0.8rem;
+  color: var(--fg);
+  font: 500 0.72rem var(--mono);
+  opacity: 0; visibility: hidden;
+  transition: color 0.55s ease, opacity 0.4s ease, translate 0.4s ease, visibility 0s 0.4s;
+}
+.scene-nav.is-visible { opacity: 1; visibility: visible; translate: 0 -50%; transition: color 0.55s ease, opacity 0.4s ease, translate 0.4s ease; }
+.scene-count { letter-spacing: 0.04em; }
+.scene-count b { font-weight: 700; }
+.scene-ticks { display: flex; flex-direction: column; gap: 0.15rem; list-style: none; }
+.scene-ticks button {
+  display: block; width: 28px; height: 14px; padding: 0;
+  background: transparent; border: 0; cursor: pointer;
+  position: relative; color: inherit;
+}
+.scene-ticks button::after {
+  content: ''; position: absolute; right: 0; top: 6px;
+  width: 12px; height: 2px; border-radius: 2px;
+  background: currentColor; opacity: 0.35;
+  transition: width 0.3s cubic-bezier(.2,.8,.2,1), opacity 0.3s;
+}
+.scene-ticks button:hover::after { opacity: 0.7; }
+.scene-ticks button[aria-current="true"]::after { width: 28px; opacity: 1; }
 
 html { scroll-behavior: smooth; }
 html.lenis, html.lenis body { height: auto; }
@@ -533,6 +580,7 @@ footer {
 
 /* RESPONSIVO */
 @media (max-width: 900px) {
+  html.stack main section:not(.hero) { border-radius: 20px 20px 0 0; }
   .logo { font-size: 1.1rem; }
   .nav-links {
     display: none; position: absolute; top: 100%; right: var(--gutter);
@@ -557,6 +605,7 @@ footer {
 }
 @media (max-width: 1180px) {
   .hero-visual { display: none; }
+  .scene-nav { display: none; }
 }
 @media (max-width: 560px) {
   .process-list { grid-template-columns: minmax(0, 1fr); }

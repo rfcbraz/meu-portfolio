@@ -64,8 +64,10 @@
     if (!target) return;
     e.preventDefault();
     window.history.pushState(null, '', hash);
-    if (lenis) lenis.scrollTo(target, { offset: target === body ? 0 : -70 });
-    else target.scrollIntoView();
+    // docTop: a secção pode estar presa (fixed) neste momento.
+    var y = target === body ? 0 : Math.max(0, docTop(target) - (target.tagName === 'SECTION' ? 0 : 70));
+    if (lenis) lenis.scrollTo(y);
+    else window.scrollTo(0, y);
     if (target !== body) {
       if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
       target.focus({ preventScroll: true });
@@ -207,6 +209,121 @@
     hero.classList.add('intro-done');
   }
 
+  /* ---------- Página a página ---------- */
+
+  // Posição no documento. Uma secção presa fica "fixed"; o seu invólucro (pin-spacer) não se mexe.
+  function docTop(el) {
+    var box = el.parentElement && el.parentElement.classList.contains('pin-spacer') ? el.parentElement : el;
+    return box.getBoundingClientRect().top + window.scrollY;
+  }
+
+  var pages = gsap.utils.toArray('main > section');
+  var stacked = !reduce && pages.length > 1;
+  var pageTops = [];
+  var sceneNav = null;
+  var sceneButtons = [];
+  var activeScene = -1;
+
+  if (stacked) {
+    root.classList.add('stack');
+    // Cada elemento de main fica por cima do anterior; o rodapé por cima de tudo.
+    Array.prototype.forEach.call(document.querySelector('main').children, function (el, i) {
+      el.style.zIndex = String(i + 1);
+    });
+    var footer = document.querySelector('footer');
+    footer.style.position = 'relative';
+    footer.style.zIndex = '60';
+
+    function pinEnd() { return '+=' + window.innerHeight; }
+
+    // A secção fica presa quando o seu fundo chega ao fundo do ecrã; a seguinte sobe por cima,
+    // enquanto esta recua e escurece. Assim as secções altas continuam a ler-se até ao fim.
+    pages.slice(0, -1).forEach(function (page) {
+      var shade = document.createElement('div');
+      shade.className = 'page-shade';
+      shade.setAttribute('aria-hidden', 'true');
+      page.appendChild(shade);
+
+      ScrollTrigger.create({ trigger: page, start: 'bottom bottom', end: pinEnd, pin: true, pinSpacing: false });
+      gsap.timeline({
+        scrollTrigger: { trigger: page, start: 'bottom bottom', end: pinEnd, scrub: true, invalidateOnRefresh: true }
+      })
+        .fromTo(page, { scale: 1 }, {
+          scale: 0.92, ease: 'none',
+          transformOrigin: function () { return '50% ' + Math.max(0, page.offsetHeight - window.innerHeight / 2) + 'px'; }
+        }, 0)
+        .fromTo(shade, { opacity: 0 }, { opacity: 0.65, ease: 'none' }, 0);
+    });
+
+    /* Indicador de secção */
+    var tr = function (key) {
+      var all = window.TRANSLATIONS || {};
+      var lang = root.lang;
+      return (all[lang] && all[lang][key]) || (all.pt && all.pt[key]) || key;
+    };
+    sceneNav = document.createElement('nav');
+    sceneNav.className = 'scene-nav';
+    var count = document.createElement('div');
+    count.className = 'scene-count';
+    count.setAttribute('aria-hidden', 'true');
+    var countNow = document.createElement('b');
+    count.appendChild(countNow);
+    count.appendChild(document.createTextNode(' / ' + String(pages.length).padStart(2, '0')));
+    var list = document.createElement('ul');
+    list.className = 'scene-ticks';
+    pages.forEach(function (page, i) {
+      var item = document.createElement('li');
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.addEventListener('click', function () {
+        var y = i === 0 ? 0 : docTop(page);
+        if (lenis) lenis.scrollTo(y);
+        else window.scrollTo(0, y);
+      });
+      item.appendChild(button);
+      list.appendChild(item);
+      sceneButtons.push(button);
+    });
+    sceneNav.appendChild(count);
+    sceneNav.appendChild(list);
+    body.appendChild(sceneNav);
+
+    var labelScenes = function () {
+      sceneNav.setAttribute('aria-label', tr('navSections'));
+      sceneButtons.forEach(function (button, i) {
+        var label = tr(pages[i].getAttribute('data-scene'));
+        button.setAttribute('aria-label', label);
+        button.title = label;
+      });
+    };
+    labelScenes();
+    document.addEventListener('site:language', labelScenes);
+
+    setScene(0);
+  }
+
+  function setScene(index) {
+    if (!sceneNav || index === activeScene) return;
+    activeScene = index;
+    sceneNav.querySelector('.scene-count b').textContent = String(index + 1).padStart(2, '0');
+    sceneButtons.forEach(function (button, i) {
+      if (i === index) button.setAttribute('aria-current', 'true');
+      else button.removeAttribute('aria-current');
+    });
+    // Escondido na abertura, onde não faz falta.
+    sceneNav.classList.toggle('is-visible', index > 0);
+  }
+
+  function updateScene(y, vh) {
+    if (!sceneNav) return;
+    var line = y + vh * 0.5;
+    var index = 0;
+    for (var i = 0; i < pageTops.length; i++) {
+      if (pageTops[i] <= line) index = i;
+    }
+    setScene(index);
+  }
+
   /* ---------- Cor da página por secção ---------- */
 
   // Calculada pela posição do scroll, para acertar também em saltos diretos e links internos.
@@ -215,9 +332,8 @@
   var activeTheme = body.getAttribute('data-theme');
 
   function measureThemes() {
-    themeTops = themed.map(function (section) {
-      return section.getBoundingClientRect().top + window.scrollY;
-    });
+    themeTops = themed.map(docTop);
+    pageTops = pages.map(docTop);
   }
 
   function updateTheme(y, vh) {
@@ -346,6 +462,7 @@
   function frame(time) {
     var y = window.scrollY;
     updateTheme(y, window.innerHeight);
+    updateScene(y, window.innerHeight);
     if (y < hero.offsetHeight) {
       placeHoles(time);
       hero.style.setProperty('--hero-shift', (y * -0.16).toFixed(1) + 'px');
