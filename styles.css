@@ -531,6 +531,27 @@ h2 {
 .stretched-link:focus-visible { outline: none; }
 .stretched-link:focus-visible::after { outline: 3px solid currentColor; outline-offset: -8px; }
 
+/* Projeto em destaque com capturas reais */
+.project-card.featured { flex-direction: row; align-items: stretch; gap: clamp(1.5rem, 4vw, 3.5rem); }
+.project-main { flex: 1 1 52%; display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; min-width: 0; }
+.project-card.featured .project-title { font-size: clamp(2.2rem, 4.2vw, 4.4rem); }
+.project-url { display: inline-block; margin-top: 1rem; font: 500 0.85rem var(--mono); opacity: 0.75; }
+.project-media { position: relative; flex: 1 1 48%; min-width: 0; margin: 2.5rem 0 0; align-self: center; padding: 0 0 2.5rem 8%; }
+.shot-desktop {
+  border-radius: 12px; overflow: hidden; background: var(--ink);
+  box-shadow: 0 30px 60px -25px rgba(0,0,0,0.6), 0 0 0 1px rgba(242,237,225,0.12);
+}
+.shot-bar { display: flex; align-items: center; gap: 0.3rem; height: 26px; padding: 0 0.7rem; color: var(--cream); font: 500 0.66rem var(--mono); }
+.shot-bar i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: 0.4; }
+.shot-bar span { margin-left: 0.5rem; opacity: 0.7; }
+.project-media img { display: block; width: 100%; height: auto; }
+.shot-mobile {
+  position: absolute; left: 0; bottom: 0;
+  width: 26% !important; border-radius: 18px;
+  border: 5px solid var(--ink);
+  box-shadow: 0 24px 50px -18px rgba(0,0,0,0.7);
+}
+
 /* SOBRE */
 .about-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
 .about-text p { font-size: clamp(1.1rem, 1.7vw, 1.45rem); line-height: 1.4; margin-bottom: 1.1rem; font-weight: 500; }
@@ -615,6 +636,8 @@ footer {
   .projects-grid, .about-grid { grid-template-columns: minmax(0, 1fr); }
   .process-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1rem; }
   .project-card { min-height: 22rem; }
+  .project-card.featured { flex-direction: column; }
+  .project-media { width: 100%; margin-top: 0; }
 }
 @media (max-width: 1180px) {
   .hero-visual { display: none; }
