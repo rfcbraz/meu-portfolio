@@ -118,7 +118,12 @@
       if (selector === '.service-card') return document.querySelector('#services h2');
       if (selector === '.process-step') return document.querySelector('#process h2');
       if (selector === '.skill-card') return document.querySelector('#skills h2');
-      if (selector === '.project-card') return index === 0 ? document.querySelector('#projects h2') : document.querySelectorAll('.project-card')[index - 1];
+      if (selector === '.project-card') {
+        // Cada cartão fica no lugar quando o projeto em destaque acima dele chega ao topo.
+        if (index === 0) return document.querySelector('#projects h2');
+        var cards = document.querySelectorAll('.project-card');
+        for (var i = index - 1; i >= 0; i--) if (cards[i].classList.contains('featured')) return cards[i];
+      }
       if (selector === '.about-text p' || selector === '.stat-card') return document.querySelector('#about h2');
       return null;
     }
