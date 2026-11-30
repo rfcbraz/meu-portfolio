@@ -1,6 +1,6 @@
 /*
- * Movimento do site: scroll suave, títulos, cores das secções, buracos da abertura
- * e o percurso do queijo. Se este ficheiro falhar, o site continua legível e funcional.
+ * Movimento do site: scroll suave, títulos, cores das secções e a lente da abertura
+ * que revela o código. Se este ficheiro falhar, o site continua legível e funcional.
  */
 (function () {
   'use strict';
@@ -21,21 +21,20 @@
   root.classList.add('motion');
 
   var CODE = [
-    'const filipe = new Developer({',
+    'const rfcb = new Solutions({',
     '  stack: ["React", "Node.js", "TypeScript", "Flutter"],',
-    '  combustivel: "queijo",',
+    '  entrega: ["web", "api", "ios", "android"],',
     '});',
     '',
     'async function criarProduto(ideia) {',
-    '  const plano = await filipe.perceber(ideia);',
-    '  const app = await filipe.construir(plano);',
+    '  const plano = await rfcb.perceber(ideia);',
+    '  const app = await rfcb.construir(plano);',
     '',
-    '  while (!app.funciona()) {',
-    '    filipe.corrigir(app);',
-    '    queijo.comer();',
+    '  while (!app.testes.passam()) {',
+    '    await rfcb.corrigir(app);',
     '  }',
     '',
-    '  return app.publicar();',
+    '  return app.publicar({ dominio: cliente.site });',
     '}',
     '',
     'export const contacto = () => "Vamos falar?";',
@@ -65,8 +64,10 @@
     if (!target) return;
     e.preventDefault();
     window.history.pushState(null, '', hash);
-    if (lenis) lenis.scrollTo(target, { offset: target === body ? 0 : -70 });
-    else target.scrollIntoView();
+    // docTop: a secção pode estar presa (fixed) neste momento.
+    var y = target === body ? 0 : Math.max(0, docTop(target) - (target.tagName === 'SECTION' ? 0 : 70));
+    if (lenis) lenis.scrollTo(y);
+    else window.scrollTo(0, y);
     if (target !== body) {
       if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
       target.focus({ preventScroll: true });
@@ -102,8 +103,10 @@
     });
     // Cartões e textos entram de fora do ecrã, cada um pelo lado mais próximo, e saem ao voltar para cima.
     var slideGroups = [
+      '#services .section-label', '.service-card',
+      '#projects .section-label', '.project-card', '.demo-card',
+      '#process .section-label', '.process-step',
       '#skills .section-label', '.skill-card',
-      '#projects .section-label', '.project-card',
       '#about .section-label', '.about-text p', '.stat-card'
     ];
     var NAV_CLEARANCE = 90;
@@ -112,8 +115,15 @@
 
     // O elemento tem de estar no sítio quando esta referência chega ao topo da página.
     function limitFor(selector, el, index) {
+      if (selector === '.service-card') return document.querySelector('#services h2');
+      if (selector === '.process-step') return document.querySelector('#process h2');
       if (selector === '.skill-card') return document.querySelector('#skills h2');
-      if (selector === '.project-card') return document.querySelector(index === 0 ? '#projects h2' : '.project-card.featured');
+      if (selector === '.project-card') {
+        // Cada cartão fica no lugar quando o projeto em destaque acima dele chega ao topo.
+        if (index === 0) return document.querySelector('#projects h2');
+        var cards = document.querySelectorAll('.project-card');
+        for (var i = index - 1; i >= 0; i--) if (cards[i].classList.contains('featured')) return cards[i];
+      }
       if (selector === '.about-text p' || selector === '.stat-card') return document.querySelector('#about h2');
       return null;
     }
@@ -142,7 +152,7 @@
         return;
       }
       var rest = (1 - t) * (1 - t);
-      item.el.style.transform = 'translate3d(' + (item.side * item.distance * rest).toFixed(1) + 'px,0,0) rotate(' + (item.side * 7 * rest).toFixed(2) + 'deg)';
+      item.el.style.transform = 'translate3d(' + (item.side * item.distance * rest).toFixed(1) + 'px,0,0) rotate(' + (item.side * 3 * rest).toFixed(2) + 'deg)';
     }
 
     slideGroups.forEach(function (selector) {
@@ -150,7 +160,10 @@
         var item = { el: el, fallbackSide: alternate++ % 2 === 0 ? -1 : 1 };
         var limit = limitFor(selector, el, index);
         // Os cartões da mesma fila chegam um a seguir ao outro.
-        var stagger = selector === '.skill-card' ? (3 - index) * 24 : (selector === '.stat-card' ? (3 - index) * 16 : 0);
+        var stagger = 0;
+        if (selector === '.skill-card' || selector === '.process-step') stagger = (3 - index) * 24;
+        else if (selector === '.service-card') stagger = (3 - index % 4) * 24;
+        else if (selector === '.stat-card') stagger = (3 - index) * 16;
         measureSlide(item);
         item.trigger = ScrollTrigger.create({
           trigger: el,
@@ -166,6 +179,10 @@
               // Mas nunca antes de o elemento estar dentro do ecrã.
               end = Math.max(pageTop(limit) - NAV_CLEARANCE - stagger, top - vh * 0.85);
             }
+            // O que se vê ao chegar ao topo da secção já está no lugar nesse momento:
+            // é onde o indicador de secção e o menu levam a página.
+            var section = el.closest('section');
+            if (section && top - pageTop(section) < vh) end = Math.min(end, pageTop(section) - 1);
             return Math.max(start + 20, end);
           }
         });
@@ -201,6 +218,125 @@
     hero.classList.add('intro-done');
   }
 
+  /* ---------- Página a página ---------- */
+
+  // Posição no documento. Uma secção presa fica "fixed"; o seu invólucro (pin-spacer) não se mexe.
+  function docTop(el) {
+    var box = el.parentElement && el.parentElement.classList.contains('pin-spacer') ? el.parentElement : el;
+    return box.getBoundingClientRect().top + window.scrollY;
+  }
+
+  var pages = gsap.utils.toArray('main > section');
+  var stacked = !reduce && pages.length > 1;
+  var pageTops = [];
+  var sceneNav = null;
+  var sceneButtons = [];
+  var activeScene = -1;
+
+  if (stacked) {
+    root.classList.add('stack');
+    // Cada elemento de main fica por cima do anterior; o rodapé por cima de tudo.
+    Array.prototype.forEach.call(document.querySelector('main').children, function (el, i) {
+      el.style.zIndex = String(i + 1);
+    });
+    var footer = document.querySelector('footer');
+    footer.style.position = 'relative';
+    footer.style.zIndex = '60';
+
+    function pinEnd() { return '+=' + window.innerHeight; }
+
+    // A secção fica presa quando o seu fundo chega ao fundo do ecrã; a seguinte sobe por cima,
+    // enquanto esta recua e escurece. Assim as secções altas continuam a ler-se até ao fim.
+    pages.slice(0, -1).forEach(function (page) {
+      var shade = document.createElement('div');
+      shade.className = 'page-shade';
+      shade.setAttribute('aria-hidden', 'true');
+      page.appendChild(shade);
+
+      // Uma secção mais baixa do que o ecrã (a abertura no telemóvel) prende-se pelo topo.
+      var pinStart = function () { return page.offsetHeight >= window.innerHeight ? 'bottom bottom' : 'top top'; };
+      ScrollTrigger.create({ trigger: page, start: pinStart, end: pinEnd, pin: true, pinSpacing: false });
+      gsap.timeline({
+        scrollTrigger: { trigger: page, start: pinStart, end: pinEnd, scrub: true, invalidateOnRefresh: true }
+      })
+        .fromTo(page, { scale: 1 }, {
+          scale: 0.92, ease: 'none',
+          transformOrigin: function () { return '50% ' + Math.max(page.offsetHeight / 2, page.offsetHeight - window.innerHeight / 2) + 'px'; }
+        }, 0)
+        .fromTo(shade, { opacity: 0 }, { opacity: 0.65, ease: 'none' }, 0);
+    });
+
+    /* Indicador de secção */
+    var tr = function (key) {
+      var all = window.TRANSLATIONS || {};
+      var lang = root.lang;
+      return (all[lang] && all[lang][key]) || (all.pt && all.pt[key]) || key;
+    };
+    sceneNav = document.createElement('nav');
+    sceneNav.className = 'scene-nav';
+    var count = document.createElement('div');
+    count.className = 'scene-count';
+    count.setAttribute('aria-hidden', 'true');
+    var countNow = document.createElement('b');
+    count.appendChild(countNow);
+    count.appendChild(document.createTextNode(' / ' + String(pages.length).padStart(2, '0')));
+    var list = document.createElement('ul');
+    list.className = 'scene-ticks';
+    pages.forEach(function (page, i) {
+      var item = document.createElement('li');
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.addEventListener('click', function (e) {
+        // Com o rato, sem moldura de foco a ficar no traço; com o teclado, o foco mantém-se.
+        if (e.detail > 0) button.blur();
+        var y = i === 0 ? 0 : docTop(page);
+        if (lenis) lenis.scrollTo(y);
+        else window.scrollTo(0, y);
+      });
+      item.appendChild(button);
+      list.appendChild(item);
+      sceneButtons.push(button);
+    });
+    sceneNav.appendChild(count);
+    sceneNav.appendChild(list);
+    body.appendChild(sceneNav);
+
+    var labelScenes = function () {
+      sceneNav.setAttribute('aria-label', tr('navSections'));
+      sceneButtons.forEach(function (button, i) {
+        var label = tr(pages[i].getAttribute('data-scene'));
+        button.setAttribute('aria-label', label);
+        button.title = label;
+      });
+    };
+    labelScenes();
+    document.addEventListener('site:language', labelScenes);
+
+    setScene(0);
+  }
+
+  function setScene(index) {
+    if (!sceneNav || index === activeScene) return;
+    activeScene = index;
+    sceneNav.querySelector('.scene-count b').textContent = String(index + 1).padStart(2, '0');
+    sceneButtons.forEach(function (button, i) {
+      if (i === index) button.setAttribute('aria-current', 'true');
+      else button.removeAttribute('aria-current');
+    });
+    // Escondido na abertura, onde não faz falta.
+    sceneNav.classList.toggle('is-visible', index > 0);
+  }
+
+  function updateScene(y, vh) {
+    if (!sceneNav) return;
+    var line = y + vh * 0.5;
+    var index = 0;
+    for (var i = 0; i < pageTops.length; i++) {
+      if (pageTops[i] <= line) index = i;
+    }
+    setScene(index);
+  }
+
   /* ---------- Cor da página por secção ---------- */
 
   // Calculada pela posição do scroll, para acertar também em saltos diretos e links internos.
@@ -209,9 +345,8 @@
   var activeTheme = body.getAttribute('data-theme');
 
   function measureThemes() {
-    themeTops = themed.map(function (section) {
-      return section.getBoundingClientRect().top + window.scrollY;
-    });
+    themeTops = themed.map(docTop);
+    pageTops = pages.map(docTop);
   }
 
   function updateTheme(y, vh) {
@@ -256,7 +391,7 @@
     });
   }
 
-  /* ---------- Abertura: buracos de queijo revelam o código ---------- */
+  /* ---------- Abertura: uma lente segue o rato e revela o código ---------- */
 
   var codeLayer = document.createElement('pre');
   codeLayer.className = 'hero-code';
@@ -295,7 +430,8 @@
   }
   syncClone();
 
-  var HOLE_RADII = [15, 10, 7, 5, 3.4, 2.2];
+  // Uma só lente; a máscara do CSS aceita até seis, as restantes ficam fechadas.
+  var HOLE_RADII = [13];
   var holes = HOLE_RADII.map(function () { return { x: 0, y: 0 }; });
   var pointer = { x: 0, y: 0, last: -1e4 };
   var holeState = { open: reduce ? 1 : 0 };
@@ -330,105 +466,20 @@
     pointer.last = gsap.ticker.time;
   }, { passive: true });
 
-  /* ---------- Percurso do queijo ---------- */
+  /* ---------- Ciclo de animação ---------- */
 
-  var spots = {
-    hero: document.querySelector('.cheese-spot-hero'),
-    skills: document.querySelector('.cheese-spot-skills'),
-    about: document.querySelector('.cheese-spot-about')
-  };
-  var measured = {};
-  var stage = document.createElement('canvas');
-  stage.className = 'cheese-stage';
-  stage.setAttribute('aria-hidden', 'true');
-  body.appendChild(stage);
-
-  var cheese = window.Cheese ? window.Cheese.create(stage, { adaptive: !reduce, maxDpr: finePointer ? 1.5 : 1.25 }) : null;
-  if (!cheese) {
-    // Sem WebGL, mostra a imagem pré-desenhada do queijo no mesmo percurso.
-    var image = new Image();
-    image.src = '/cheese.webp';
-    image.alt = '';
-    image.className = 'cheese-stage';
-    image.setAttribute('aria-hidden', 'true');
-    stage.replaceWith(image);
-    stage = image;
-  }
-
-  var baseSize = 0;
   function measure() {
-    var y = window.scrollY;
     measureThemes();
-    Object.keys(spots).forEach(function (key) {
-      var r = spots[key].getBoundingClientRect();
-      measured[key] = { x: r.left + r.width / 2, y: r.top + y + r.height / 2, size: r.width };
-    });
-    baseSize = measured.hero.size;
-    stage.style.width = baseSize + 'px';
-    stage.style.height = baseSize + 'px';
-    if (cheese) cheese.resize(baseSize);
-    dirty = true;
   }
-
-  var mouse = { x: 0, y: 0, sx: 0, sy: 0 };
-  if (finePointer && !reduce) {
-    window.addEventListener('pointermove', function (e) {
-      mouse.x = e.clientX / window.innerWidth - 0.5;
-      mouse.y = e.clientY / window.innerHeight - 0.5;
-    }, { passive: true });
-  }
-
-  var dirty = true;
-  var lastBite = -1;
-  var visible = true;
-
-  function lerp(a, b, t) { return a + (b - a) * t; }
-  function clamp01(v) { return Math.min(1, Math.max(0, v)); }
 
   function frame(time) {
     var y = window.scrollY;
-    var vh = window.innerHeight;
-    var a = measured.hero, b = measured.skills, c = measured.about;
-
-    updateTheme(y, vh);
-
+    updateTheme(y, window.innerHeight);
+    updateScene(y, window.innerHeight);
     if (y < hero.offsetHeight) {
       placeHoles(time);
       hero.style.setProperty('--hero-shift', (y * -0.16).toFixed(1) + 'px');
     }
-
-    var pos;
-    if (y > b.y + b.size) {
-      pos = { x: c.x, y: c.y - y, size: c.size };
-    } else {
-      var travel = clamp01(y / Math.max(1, b.y - vh * 0.5));
-      var e = travel * travel * (3 - 2 * travel);
-      pos = { x: lerp(a.x, b.x, e), y: lerp(a.y - y, b.y - y, e), size: lerp(a.size, b.size, e) };
-    }
-
-    var onScreen = pos.y > -pos.size && pos.y < vh + pos.size;
-    if (onScreen !== visible) {
-      visible = onScreen;
-      stage.style.visibility = onScreen ? 'visible' : 'hidden';
-    }
-    if (!onScreen) return;
-
-    var scale = pos.size / baseSize;
-    stage.style.transform = 'translate3d(' + (pos.x - baseSize / 2).toFixed(1) + 'px,' + (pos.y - baseSize / 2).toFixed(1) + 'px,0) scale(' + scale.toFixed(4) + ')';
-
-    if (!cheese) return;
-    var bite = clamp01(y / Math.max(1, c.y - vh * 0.5));
-    mouse.sx += (mouse.x - mouse.sx) * 0.06;
-    mouse.sy += (mouse.y - mouse.sy) * 0.06;
-    if (reduce && !dirty && bite === lastBite) return;
-    lastBite = bite;
-    dirty = false;
-    cheese.draw({
-      // A rotação é limitada para os buracos ficarem à vista, sem mostrar só a casca.
-      rotX: 0.56 + mouse.sy * 0.4 + (reduce ? 0 : Math.sin(time * 0.5) * 0.05),
-      rotY: -0.3 + mouse.sx * 0.6 + Math.sin(y * 0.0022 + (reduce ? 0 : time * 0.32)) * 0.42,
-      bite: bite
-    });
   }
 
   measure();

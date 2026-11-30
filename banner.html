@@ -6,19 +6,30 @@
   <link rel="stylesheet" href="fonts/fonts.css">
   <style>
     body { margin: 0; background: #0f0e0b; }
-    .og { position: relative; width: 1200px; height: 630px; overflow: hidden; background: #0f0e0b; color: #fff6dc; padding: 56px 64px; box-sizing: border-box; }
-    h1 { margin: 0; font: 800 210px/0.82 'Bricolage Grotesque', sans-serif; font-stretch: 75%; letter-spacing: -0.035em; text-transform: uppercase; }
-    h1 span { display: block; font: italic 400 220px/0.9 'Instrument Serif', serif; letter-spacing: -0.03em; text-transform: none; color: #ffc400; }
-    p { position: absolute; left: 64px; bottom: 52px; margin: 0; font: 700 34px 'DM Sans', sans-serif; }
-    code { position: absolute; right: 64px; bottom: 56px; font: 500 24px 'JetBrains Mono', monospace; color: #ffc400; }
-    img { position: absolute; right: -10px; top: -6px; width: 590px; height: 590px; }
+    .og { position: relative; width: 1200px; height: 630px; overflow: hidden; background: #0f0e0b; color: #f2ede1; padding: 56px 64px; box-sizing: border-box; }
+    h1 { margin: 0; font: 800 200px/0.82 'Bricolage Grotesque', sans-serif; font-stretch: 75%; letter-spacing: -0.035em; text-transform: uppercase; }
+    h1 span { display: block; font: italic 400 165px/0.95 'Instrument Serif', serif; letter-spacing: -0.03em; text-transform: none; color: #b3b98a; }
+    p { position: absolute; left: 64px; bottom: 52px; margin: 0; font: 700 32px 'DM Sans', sans-serif; }
+    code { position: absolute; right: 64px; bottom: 56px; font: 500 24px 'JetBrains Mono', monospace; color: #b3b98a; }
+    .term { position: absolute; right: 64px; top: 64px; width: 470px; border-radius: 18px; overflow: hidden; background: #1d1b14; box-shadow: inset 0 0 0 1px rgba(242,237,225,0.16); font-family: 'JetBrains Mono', monospace; }
+    .bar { display: flex; gap: 7px; align-items: center; height: 38px; padding: 0 16px; border-bottom: 1px solid rgba(242,237,225,0.1); }
+    .bar i { width: 10px; height: 10px; border-radius: 50%; background: rgba(242,237,225,0.45); }
+    pre { margin: 0; padding: 20px 22px 24px; font: 500 19px/1.85 'JetBrains Mono', monospace; color: #f2ede1; }
+    b { color: #b3b98a; } em { font-style: normal; color: #9fae6b; }
   </style>
 </head>
 <body>
   <div class="og" id="capture-area">
-    <h1>Filipe<span>Braz.</span></h1>
-    <img src="cheese.webp" alt="">
-    <p>Web &amp; Mobile Fullstack Developer</p>
+    <h1>rfcb<span>solutions.</span></h1>
+    <div class="term">
+      <div class="bar"><i></i><i></i><i></i></div>
+<pre><b>$</b> npm run build
+<em>✓</em> compiled   web · api · app
+<em>✓</em> tests      48 passed
+<b>$</b> git push production
+<em>✓</em> deployed</pre>
+    </div>
+    <p>Sites · Plataformas · Apps · Software à medida</p>
     <code>rfcb.pt</code>
   </div>
 </body>

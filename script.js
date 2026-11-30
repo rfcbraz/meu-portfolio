@@ -61,6 +61,9 @@
   function applyLanguage(lang) {
     currentLang = normalizeLang(lang);
     document.documentElement.lang = currentLang;
+    document.querySelectorAll('[data-privacy-link]').forEach(function (a) {
+      a.setAttribute('href', '/privacidade/' + (currentLang === DEFAULT_LANG ? '' : '?lang=' + currentLang));
+    });
 
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       el.textContent = t(el.getAttribute('data-i18n'));
@@ -71,6 +74,9 @@
     });
     document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
       el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder')));
+    });
+    document.querySelectorAll('[data-i18n-alt]').forEach(function (el) {
+      el.setAttribute('alt', t(el.getAttribute('data-i18n-alt')));
     });
     document.querySelectorAll('[data-i18n-aria-label]').forEach(function (el) {
       el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria-label')));
@@ -226,6 +232,13 @@
   document.querySelectorAll('.email-trigger, #contact-btn').forEach(function (el) {
     el.addEventListener('click', function (e) {
       e.preventDefault();
+      // Os botões dos serviços preenchem o assunto, sem apagar o que a pessoa escreveu.
+      var service = el.getAttribute('data-service');
+      var subject = form.elements.subject;
+      if (service && (!subject.value.trim() || subject.value === subject.dataset.auto)) {
+        subject.value = t('modalTitle') + ': ' + t(service);
+        subject.dataset.auto = subject.value;
+      }
       openModal();
     });
   });
