@@ -209,7 +209,7 @@ nav > * { pointer-events: auto; }
   line-height: 0.8; letter-spacing: -0.035em; text-transform: uppercase;
   transform: translateY(var(--hero-shift));
 }
-.hero-line { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.hero-line { display: block; overflow: hidden; padding: 0.16em 0 0.08em; margin: -0.16em 0 -0.08em; }
 .intro-done .hero-line { overflow: visible; }
 .hero-line > span { display: block; }
 .hero-line2 {
@@ -321,7 +321,8 @@ h2 {
   margin-bottom: clamp(2rem, 5vw, 4rem);
   overflow-wrap: break-word;
 }
-.w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+/* Folga em cima e em baixo: a máscara da animação não pode cortar acentos (Ê, Ç). */
+.w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.16em 0 0.12em; margin: -0.16em 0 -0.12em; }
 .wi { display: inline-block; }
 
 /* SERVIÇOS */
