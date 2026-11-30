@@ -118,7 +118,7 @@
       if (selector === '.service-card') return document.querySelector('#services h2');
       if (selector === '.process-step') return document.querySelector('#process h2');
       if (selector === '.skill-card') return document.querySelector('#skills h2');
-      if (selector === '.project-card') return document.querySelector(index === 0 ? '#projects h2' : '.project-card.featured');
+      if (selector === '.project-card') return index === 0 ? document.querySelector('#projects h2') : document.querySelectorAll('.project-card')[index - 1];
       if (selector === '.about-text p' || selector === '.stat-card') return document.querySelector('#about h2');
       return null;
     }

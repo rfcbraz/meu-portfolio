@@ -507,6 +507,7 @@ h2 {
 .project-card:nth-child(1) { background: var(--olive); color: var(--cream); }
 .project-card:nth-child(2) { background: var(--bordeaux); color: var(--cream); }
 .project-card:nth-child(3) { background: var(--cream); }
+.project-card:nth-child(4) { background: var(--sage); }
 .project-card.has-link { cursor: pointer; }
 .project-card:hover { translate: 0 -4px; }
 .project-card.featured { grid-column: 1 / -1; min-height: 30rem; }
@@ -550,6 +551,14 @@ h2 {
   width: 26% !important; border-radius: 18px;
   border: 5px solid var(--ink);
   box-shadow: 0 24px 50px -18px rgba(0,0,0,0.7);
+}
+
+/* Aplicação de computador: segunda janela por cima da primeira */
+.project-app .project-media { padding: 0 0 3.5rem 0; margin-right: 6%; }
+.shot-window {
+  position: absolute; right: -9%; bottom: 0;
+  width: 66% !important; border-radius: 10px;
+  box-shadow: 0 24px 50px -18px rgba(0,0,0,0.75), 0 0 0 1px rgba(15,14,11,0.25);
 }
 
 /* Demonstrações */
