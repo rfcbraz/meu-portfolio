@@ -281,7 +281,9 @@
       var item = document.createElement('li');
       var button = document.createElement('button');
       button.type = 'button';
-      button.addEventListener('click', function () {
+      button.addEventListener('click', function (e) {
+        // Com o rato, sem moldura de foco a ficar no traço; com o teclado, o foco mantém-se.
+        if (e.detail > 0) button.blur();
         var y = i === 0 ? 0 : docTop(page);
         if (lenis) lenis.scrollTo(y);
         else window.scrollTo(0, y);

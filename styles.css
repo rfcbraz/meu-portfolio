@@ -306,7 +306,8 @@ html.motion .ticker-inner { animation-name: ticker-motion; }
 .ticker-item span { color: var(--sage); margin-left: 2.5rem; }
 
 /* SECÇÕES */
-section:not(.hero) { padding: clamp(5rem, 11vw, 10rem) var(--gutter); }
+/* Em cima, só a altura do menu fixo e uma pequena folga: o título fica junto ao topo. */
+section:not(.hero) { padding: calc(4.75rem + clamp(0.25rem, 2.5vh, 2rem)) var(--gutter) clamp(4rem, 8vw, 7rem); }
 .section-inner { max-width: 1320px; margin: 0 auto; }
 .section-label {
   display: inline-block;
@@ -316,10 +317,11 @@ section:not(.hero) { padding: clamp(5rem, 11vw, 10rem) var(--gutter); }
 }
 h2 {
   font-family: var(--display); font-weight: 800; font-stretch: 75%;
-  font-size: clamp(3rem, 10vw, 9.5rem);
+  font-size: clamp(2.8rem, min(8.5vw, 14vh), 8.5rem);
   line-height: 0.88; letter-spacing: -0.03em; text-transform: uppercase;
-  margin-bottom: clamp(2rem, 5vw, 4rem);
+  margin-bottom: clamp(1.5rem, 3.5vh, 3rem);
   overflow-wrap: break-word;
+  text-wrap: balance; /* sem palavras sozinhas na última linha */
 }
 /* Folga em cima e em baixo: a máscara da animação não pode cortar acentos (Ê, Ç). */
 .w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.16em 0 0.12em; margin: -0.16em 0 -0.12em; }
@@ -535,7 +537,7 @@ h2 {
 
 /* CONTACTO */
 .contact-box { text-align: left; }
-.contact-box h2 { font-size: clamp(3.2rem, 13vw, 13rem); margin-bottom: 1.5rem; }
+.contact-box h2 { font-size: clamp(3rem, min(10vw, 16vh), 11rem); margin-bottom: 1.5rem; }
 .contact-box p { max-width: 38rem; font-size: clamp(1.1rem, 1.7vw, 1.4rem); line-height: 1.4; font-weight: 500; margin-bottom: 2.25rem; }
 .contact-links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 .contact-link {
