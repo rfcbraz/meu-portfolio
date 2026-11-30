@@ -32,4 +32,9 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://www.rfcb.pt/?lang=es"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rfcb.pt/"/>
   </url>
+  <url>
+    <loc>https://www.rfcb.pt/privacidade/</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.rfcb.pt/privacidade/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.rfcb.pt/privacidade/?lang=en"/>
+  </url>
 </urlset>

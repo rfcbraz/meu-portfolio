@@ -61,6 +61,9 @@
   function applyLanguage(lang) {
     currentLang = normalizeLang(lang);
     document.documentElement.lang = currentLang;
+    document.querySelectorAll('[data-privacy-link]').forEach(function (a) {
+      a.setAttribute('href', '/privacidade/' + (currentLang === DEFAULT_LANG ? '' : '?lang=' + currentLang));
+    });
 
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       el.textContent = t(el.getAttribute('data-i18n'));
