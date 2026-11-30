@@ -174,6 +174,10 @@
               // Mas nunca antes de o elemento estar dentro do ecrã.
               end = Math.max(pageTop(limit) - NAV_CLEARANCE - stagger, top - vh * 0.85);
             }
+            // O que se vê ao chegar ao topo da secção já está no lugar nesse momento:
+            // é onde o indicador de secção e o menu levam a página.
+            var section = el.closest('section');
+            if (section && top - pageTop(section) < vh) end = Math.min(end, pageTop(section) - 1);
             return Math.max(start + 20, end);
           }
         });
