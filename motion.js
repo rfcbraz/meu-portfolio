@@ -21,17 +21,17 @@
   root.classList.add('motion');
 
   var CODE = [
-    'const filipe = new Developer({',
+    'const rfcb = new Solutions({',
     '  stack: ["React", "Node.js", "TypeScript", "Flutter"],',
     '  entrega: ["web", "api", "ios", "android"],',
     '});',
     '',
     'async function criarProduto(ideia) {',
-    '  const plano = await filipe.perceber(ideia);',
-    '  const app = await filipe.construir(plano);',
+    '  const plano = await rfcb.perceber(ideia);',
+    '  const app = await rfcb.construir(plano);',
     '',
     '  while (!app.testes.passam()) {',
-    '    await filipe.corrigir(app);',
+    '    await rfcb.corrigir(app);',
     '  }',
     '',
     '  return app.publicar({ dominio: cliente.site });',
@@ -244,13 +244,15 @@
       shade.setAttribute('aria-hidden', 'true');
       page.appendChild(shade);
 
-      ScrollTrigger.create({ trigger: page, start: 'bottom bottom', end: pinEnd, pin: true, pinSpacing: false });
+      // Uma secção mais baixa do que o ecrã (a abertura no telemóvel) prende-se pelo topo.
+      var pinStart = function () { return page.offsetHeight >= window.innerHeight ? 'bottom bottom' : 'top top'; };
+      ScrollTrigger.create({ trigger: page, start: pinStart, end: pinEnd, pin: true, pinSpacing: false });
       gsap.timeline({
-        scrollTrigger: { trigger: page, start: 'bottom bottom', end: pinEnd, scrub: true, invalidateOnRefresh: true }
+        scrollTrigger: { trigger: page, start: pinStart, end: pinEnd, scrub: true, invalidateOnRefresh: true }
       })
         .fromTo(page, { scale: 1 }, {
           scale: 0.92, ease: 'none',
-          transformOrigin: function () { return '50% ' + Math.max(0, page.offsetHeight - window.innerHeight / 2) + 'px'; }
+          transformOrigin: function () { return '50% ' + Math.max(page.offsetHeight / 2, page.offsetHeight - window.innerHeight / 2) + 'px'; }
         }, 0)
         .fromTo(shade, { opacity: 0 }, { opacity: 0.65, ease: 'none' }, 0);
     });

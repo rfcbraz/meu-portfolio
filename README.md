@@ -1,6 +1,6 @@
 # Meu Portfolio
 
-Site estático de Filipe Braz, publicado em [www.rfcb.pt](https://www.rfcb.pt) através da Vercel. Não tem backend nem passo de build.
+Site estático da rfcb solutions, publicado em [www.rfcb.pt](https://www.rfcb.pt) através da Vercel. Não tem backend nem passo de build.
 
 ## Estrutura
 
