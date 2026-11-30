@@ -553,6 +553,10 @@ h2 {
   box-shadow: 0 24px 50px -18px rgba(0,0,0,0.7);
 }
 
+.project-points { list-style: none; max-width: 42rem; margin-top: 1rem; display: grid; gap: 0.45rem; }
+.project-points li { position: relative; padding-left: 1.4rem; font-size: 0.95rem; line-height: 1.45; opacity: 0.9; }
+.project-points li::before { content: '→'; position: absolute; left: 0; font-family: var(--mono); color: var(--sage); }
+
 /* Aplicação de computador: segunda janela por cima da primeira */
 .project-app .project-media { padding: 0 0 3.5rem 0; margin-right: 6%; }
 .shot-window {
